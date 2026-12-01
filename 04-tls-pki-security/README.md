@@ -345,3 +345,48 @@ for the Modern Cryptography course at Korea University.
 Private keys, passwords, laboratory flags, restricted
 course materials, and complete assignment solutions
 are not redistributed.
+
+
+### Certificate Trust Chain Visualization
+
+![Certificate Trust Chain](../assets/lab04/certificate-trust-chain.png)
+
+The certificate trust chain establishes server
+authenticity through a trusted root certificate
+authority and intermediate certificate authorities.
+
+Successful certificate validation requires an
+appropriate trust chain, valid certificate dates,
+correct server identity, and intended certificate usage.
+
+
+### TLS Interception Architecture
+
+![TLS Interception Architecture](../assets/lab04/tls-interception.png)
+
+The laboratory proxy established separate TLS
+connections with the client and origin server.
+
+The browser accepted the intercepted certificate
+when the proxy certificate authority was trusted.
+
+Removing the proxy CA from the trust store resulted
+in a certificate trust failure, demonstrating the
+importance of secure trust store management.
+
+
+### Revocation Verification Results
+
+![Certificate Revocation Verification](../assets/lab04/certificate-revocation.png)
+
+The revoked certificate remained acceptable when
+revocation checking was disabled.
+
+Enabling CRL enforcement correctly rejected the
+revoked certificate while continuing to accept
+valid and newly issued certificates.
+
+This experiment demonstrates why certificate
+revocation checking is an important component
+of certificate lifecycle management.
+
