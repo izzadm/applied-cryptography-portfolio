@@ -1,114 +1,213 @@
 
 # Applied Cryptography Portfolio
 
-A collection of hands-on cryptographic security experiments,
-vulnerability analysis, and defensive implementations completed
-as part of the Modern Cryptography course at Korea University.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?logo=c&logoColor=black)
+![OpenSSL](https://img.shields.io/badge/OpenSSL-721412?logo=openssl&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
 
-## Overview
+## About This Project
 
-This project explores the practical security of cryptographic
-systems through controlled laboratory experiments. It focuses
-on understanding how cryptographic vulnerabilities occur,
-how they can be exploited, and how secure implementations
-can mitigate them.
+A technical portfolio documenting hands-on cryptographic
+security experiments, vulnerability analysis, performance
+optimization, and defensive implementations completed
+at Korea University in 2026.
 
-## Technologies and Tools
+This project explores how cryptographic systems can fail
+due to weak parameters, insecure configurations,
+implementation vulnerabilities, and incorrect trust
+assumptions.
 
-- Python
-- C
-- NumPy
-- OpenSSL
-- Linux / Ubuntu
-- Docker
-- Git and GitHub
-- Visual Studio Code
+It also examines how modern cryptographic mechanisms
+and secure implementation practices mitigate these risks.
+
+## Project Highlights
+
+- 4 completed cryptography laboratories
+- 28 technical exercises
+- Full AES-128 key recovery using synthetic power traces
+- RSA-CRT decryption speedup of up to 3.886x
+- 97.07% reduction in precomputed table storage
+- Fail-open signature verification vulnerability remediation
+- X.509 certificate-chain and revocation validation
 
 ## Laboratory Projects
 
-### Lab 01 — Password Security and Authentication
+| Laboratory | Focus Areas | Documentation |
+|---|---|---|
+| Lab 01 | Password hashing, rainbow tables, WPA2 authentication | [View Project](./01-password-security/) |
+| Lab 02 | AES, DES, padding oracles, side-channel analysis | [View Project](./02-symmetric-cryptography/) |
+| Lab 03 | RSA, CRT optimization, digital signatures, fault analysis | [View Project](./03-public-key-cryptography/) |
+| Lab 04 | TLS, PKI, certificate validation and revocation | [View Project](./04-tls-pki-security/) |
 
-- Password dictionary attacks
-- Salted and unsalted password hashing
-- Rainbow tables and precomputation
-- Password-based key derivation
-- WPA2-PSK authentication and MIC verification
+## Featured Technical Achievements
 
-### Lab 02 — Symmetric Cryptography and Side-Channel Analysis
+### 01. Password Security and Time-Memory Trade-Offs
 
-- DES brute-force analysis
-- Double DES Meet-in-the-Middle attack
-- AES-CBC encryption and decryption
-- CBC bit-flipping attack
-- Padding oracle attack
-- MAC-then-Encrypt vs. Encrypt-then-MAC
-- AES Correlation Power Analysis (CPA)
+Investigated password storage vulnerabilities and
+implemented precomputation and rainbow table algorithms.
 
-### Lab 03 — Public-Key Cryptography and RSA Security
+The rainbow table implementation reduced generated
+table storage by approximately 97.07%, demonstrating
+the trade-off between storage requirements, lookup
+performance, and recovery coverage.
 
-- Modular exponentiation and primality testing
-- Predictable random number generation
-- RSA-CRT performance optimization
-- Weak RSA parameter analysis
-- Low-exponent RSA vulnerabilities
-- RSA malleability and OAEP
-- Secure RSA-PSS signature verification
-- RSA fault analysis
+![Rainbow Table Storage](./assets/lab01/rainbow-table-storage.png)
 
-### Lab 04 — TLS and Public Key Infrastructure
+[Explore Lab 01](./01-password-security/)
 
-- Password-protected private keys
-- PBKDF2 and PKCS#8
-- Certificate Signing Requests (CSR)
-- X.509 certificate-chain validation
-- TLS interception and certificate comparison
-- MD5 collision analysis
-- Certificate authority trust
-- Certificate revocation and CRL validation
+### 02. AES Side-Channel Analysis
 
-## Skills Demonstrated
+Implemented Correlation Power Analysis (CPA) using
+Python, NumPy, Hamming-weight leakage modeling,
+and Pearson correlation.
 
-- Cryptographic vulnerability analysis
-- Security testing and validation
-- Secure implementation practices
-- Statistical side-channel analysis
-- Public key infrastructure
-- Authentication and integrity verification
-- Technical documentation
-- Python and C programming
+The experiment successfully recovered all 16 bytes
+of an AES-128 key using synthetic power traces,
+achieving a peak absolute correlation of 0.9584
+for the first key byte.
 
-## Project Structure
+![AES CPA Results](./assets/lab02/aes-cpa-peak.png)
+
+[Explore Lab 02](./02-symmetric-cryptography/)
+
+### 03. RSA Performance Optimization
+
+Implemented and benchmarked RSA decryption using
+the Chinese Remainder Theorem and OpenSSL BIGNUM APIs.
+
+| RSA Key Size | Observed Speedup |
+|---|---:|
+| 2048-bit | 3.316x |
+| 3072-bit | 3.886x |
+
+![RSA CRT Benchmark](./assets/lab03/rsa-crt-benchmark.png)
+
+The optimized implementation preserved correct
+decryption behavior while reducing computational cost.
+
+### 04. Secure Digital Signature Verification
+
+Identified and corrected a fail-open vulnerability
+in a simulated software update verification system.
+
+Implemented a fail-closed verification policy that
+accepts updates only when RSA-PSS signature
+verification explicitly succeeds.
+
+![RSA PSS Verification](./assets/lab03/rsa-pss-verification.png)
+
+[Explore Lab 03](./03-public-key-cryptography/)
+
+### 05. TLS and Public Key Infrastructure
+
+Implemented and tested X.509 certificate verification,
+hostname validation, certificate trust-chain analysis,
+and CRL-based revocation checking.
+
+Demonstrated that a revoked certificate could remain
+acceptable without revocation enforcement, while
+enabling CRL checks correctly rejected it.
+
+![Certificate Revocation](./assets/lab04/certificate-revocation.png)
+
+[Explore Lab 04](./04-tls-pki-security/)
+
+## Technical Skills
+
+| Category | Skills |
+|---|---|
+| Programming | Python, C |
+| Cryptography | AES, DES, RSA, SHA-256, HMAC, PBKDF2 |
+| Public Key Infrastructure | TLS, X.509, CSR, CA trust, CRL |
+| Security Analysis | Cryptanalysis, side-channel analysis, fault analysis |
+| Defensive Security | Secure RNG, authenticated encryption, fail-closed verification |
+| Numerical Computing | NumPy, Pearson correlation, vectorized computation |
+| Development Tools | Git, GitHub, VS Code, GCC |
+| Infrastructure | Docker, Linux, WSL2 |
+| Security Tools | OpenSSL, Wireshark, John the Ripper, Aircrack-ng |
+
+## Experimental Environment
+
+- Intel Core i7-11370H
+- Ubuntu Linux / WSL2
+- Docker-based laboratory environment
+- Python 3.12.3
+- GCC 13.3.0
+- OpenSSL 3.0.13
+
+Experimental results reflect the specific laboratory
+datasets, hardware, and implementation configurations.
+
+## Repository Structure
 
     applied-cryptography-portfolio/
-    ├── README.md
-    ├── 01-password-security/
-    ├── 02-symmetric-cryptography/
-    ├── 03-public-key-cryptography/
-    ├── 04-tls-pki-security/
-    └── assets/
+    |
+    |-- README.md
+    |-- .gitignore
+    |
+    |-- 01-password-security/
+    |   `-- README.md
+    |
+    |-- 02-symmetric-cryptography/
+    |   `-- README.md
+    |
+    |-- 03-public-key-cryptography/
+    |   `-- README.md
+    |
+    |-- 04-tls-pki-security/
+    |   `-- README.md
+    |
+    `-- assets/
+        |-- lab01/
+        |-- lab02/
+        |-- lab03/
+        `-- lab04/
 
-## Ethical Considerations
+## Key Learning Outcomes
 
-All security experiments were conducted within authorized,
-controlled academic laboratory environments for educational
+- Understanding how cryptographic vulnerabilities
+  emerge from insecure implementations.
+- Evaluating the security and performance of
+  cryptographic algorithms.
+- Identifying and analyzing authentication weaknesses.
+- Implementing and testing defensive countermeasures.
+- Understanding certificate trust and lifecycle management.
+- Communicating technical security findings through
+  structured documentation and experimental evidence.
+
+## Ethical Scope
+
+All experiments were conducted within authorized,
+controlled academic environments for educational
 and defensive security purposes.
 
-Sensitive information, private keys, credentials, and
-restricted academic materials are excluded from this portfolio.
+This repository presents technical case studies,
+independently created visualizations, and summarized
+experimental results.
+
+Sensitive credentials, private keys, laboratory flags,
+restricted course materials, and complete assignment
+solutions are not redistributed.
 
 ## Acknowledgements
 
-This portfolio is based on laboratory work completed for
-the Modern Cryptography course at Korea University in 2026.
-
 The original laboratory framework and starter materials
-were provided by the course instructors. This repository
-focuses on my own implementations, technical analysis,
-experimental results, and learning outcomes.
+were provided by the Modern Cryptography course
+instructors at Korea University.
 
-## Author
+This portfolio documents my laboratory contributions,
+technical analysis, experimental observations, and
+learning outcomes.
+
+## About Me
 
 Cybersecurity undergraduate at Korea University
+with interests in:
 
-Interests: Security Engineering, Cryptography,
-Vulnerability Research, and Cloud Security.
+- Security Engineering
+- Cloud Security
+- Cryptography
+- Vulnerability Research
+- Defensive Security
