@@ -234,3 +234,28 @@ for the Modern Cryptography course at Korea University.
 Restricted course materials, secret keys, laboratory
 flags, and complete assignment solutions are not
 redistributed.
+
+
+### Authentication Order Visualization
+
+![Authentication Order Comparison](../assets/lab02/authentication-order.png)
+
+Encrypt-then-MAC verifies ciphertext authenticity before
+decryption, preventing unauthenticated modifications from
+reaching sensitive padding-processing operations.
+
+This diagram illustrates the security differences observed
+in the laboratory implementations.
+
+
+### Experimental Visualization
+
+![AES Correlation Power Analysis](../assets/lab02/aes-cpa-peak.png)
+
+The experiment achieved full AES-128 key recovery using
+synthetic power traces, with a peak absolute Pearson
+correlation of 0.9584 for the first key byte.
+
+This demonstrates how statistical analysis of
+implementation-level information leakage can compromise
+cryptographically secure algorithms.
