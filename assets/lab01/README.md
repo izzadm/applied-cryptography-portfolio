@@ -3,15 +3,13 @@
 
 #### Storage Comparison
 
-![Rainbow Table Storage Comparison](../assets/lab01/rainbow-table-storage.png)
-
+![Rainbow Table Storage Comparison](rainbow-table-storage.png)
 The rainbow table reduced the generated file size by
 approximately 97.07% compared with the precomputation table.
 
 #### Lookup Performance
 
-![Rainbow Table Lookup Performance](../assets/lab01/rainbow-table-lookup.png)
-
+![Rainbow Table Lookup Performance](rainbow-table-lookup.png)
 The reduced storage requirement introduced additional
 computational overhead during password recovery.
 
