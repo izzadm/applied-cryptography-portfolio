@@ -221,3 +221,61 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# C compilation artifacts
+*.o
+*.so
+*.out
+*.exe
+*.a
+*.dll
+
+# Cryptographic keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.csr
+*.der
+
+# Network captures
+*.pcap
+*.pcapng
+*.cap
+
+# Sensitive information
+.env
+.env.*
+secrets/
+private/
+*flag.txt
+
+# Password lists
+wordlists/
+rockyou.txt
+
+# Generated laboratory outputs
+output/
+outputs/
+logs/
+*.log
+
+# Academic submission archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Academic reports
+*.pdf
+*.docx
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
