@@ -347,3 +347,34 @@ for the Modern Cryptography course at Korea University.
 Restricted course materials, private keys, laboratory
 flags, and complete assignment solutions are not
 redistributed.
+
+
+### Performance Visualization
+
+![RSA-CRT Performance Benchmark](../assets/lab03/rsa-crt-benchmark.png)
+
+The CRT-based implementation achieved a 3.316x speedup
+for 2048-bit RSA and a 3.886x speedup for 3072-bit RSA
+compared with direct modular exponentiation.
+
+These results demonstrate the performance advantages
+of mathematical optimization in public-key cryptography
+while preserving correct decryption behavior.
+
+
+### Vulnerability Remediation Visualization
+
+![RSA-PSS Signature Verification](../assets/lab03/rsa-pss-verification.png)
+
+The vulnerable implementation exhibited fail-open
+behavior, allowing updates to be accepted under
+certain signature verification failure conditions.
+
+The corrected implementation enforces a fail-closed
+policy by accepting updates only when signature
+verification explicitly succeeds.
+
+This demonstrates the importance of secure error
+handling and application-level verification logic
+in cryptographic systems.
+
