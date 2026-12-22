@@ -24,13 +24,15 @@ and secure implementation practices mitigate these risks.
 
 ## Project Highlights
 
-- 4 completed cryptography laboratories
-- 28 technical exercises
+- 5 completed cryptography laboratories
+- 36 technical exercises
 - Full AES-128 key recovery using synthetic power traces
 - RSA-CRT decryption speedup of up to 3.886x
 - 97.07% reduction in precomputed table storage
 - Fail-open signature verification vulnerability remediation
 - X.509 certificate-chain and revocation validation
+- OpenPGP hybrid encryption with 399-byte measured overhead per additional recipient
+- Web of Trust validation across 13 experimental cases
 
 ## Laboratory Projects
 
@@ -40,6 +42,7 @@ and secure implementation practices mitigate these risks.
 | Lab 02 | AES, DES, padding oracles, side-channel analysis | [View Project](./02-symmetric-cryptography/) |
 | Lab 03 | RSA, CRT optimization, digital signatures, fault analysis | [View Project](./03-public-key-cryptography/) |
 | Lab 04 | TLS, PKI, certificate validation and revocation | [View Project](./04-tls-pki-security/) |
+| Lab 05 | OpenPGP, hybrid encryption, digital signatures, Web of Trust, key revocation | [View Project](./05-openpgp-security/) |
 
 ## Featured Technical Achievements
 
@@ -114,6 +117,21 @@ enabling CRL checks correctly rejected it.
 
 [Explore Lab 04](./04-tls-pki-security/)
 
+### 06. OpenPGP and Secure Messaging
+
+Evaluated RSA-3072 and AES-256 hybrid encryption,
+recipient fingerprint verification, fail-closed signature
+validation, and decentralized trust using GnuPG.
+
+All eight exercises passed. Across nine encryption
+configurations, each additional recipient added 399 bytes
+of measured overhead while the encrypted file remained
+in a single data packet. Thirteen Web of Trust cases
+also verified the distinction between key validity and
+ownertrust.
+
+[Explore Lab 05](./05-openpgp-security/)
+
 ## Technical Skills
 
 | Category | Skills |
@@ -121,12 +139,13 @@ enabling CRL checks correctly rejected it.
 | Programming | Python, C |
 | Cryptography | AES, DES, RSA, SHA-256, HMAC, PBKDF2 |
 | Public Key Infrastructure | TLS, X.509, CSR, CA trust, CRL |
+| Secure Messaging and Key Management | OpenPGP, GnuPG, fingerprint verification, Web of Trust, key revocation |
 | Security Analysis | Cryptanalysis, side-channel analysis, fault analysis |
 | Defensive Security | Secure RNG, authenticated encryption, fail-closed verification |
 | Numerical Computing | NumPy, Pearson correlation, vectorized computation |
 | Development Tools | Git, GitHub, VS Code, GCC |
 | Infrastructure | Docker, Linux, WSL2 |
-| Security Tools | OpenSSL, Wireshark, John the Ripper, Aircrack-ng |
+| Security Tools | OpenSSL, GnuPG, Wireshark, John the Ripper, Aircrack-ng |
 
 ## Experimental Environment
 
@@ -136,6 +155,7 @@ enabling CRL checks correctly rejected it.
 - Python 3.12.3
 - GCC 13.3.0
 - OpenSSL 3.0.13
+- GnuPG 2.4.4 / libgcrypt 1.10.3 (Lab 05)
 
 Experimental results reflect the specific laboratory
 datasets, hardware, and implementation configurations.
@@ -159,6 +179,9 @@ datasets, hardware, and implementation configurations.
     |-- 04-tls-pki-security/
     |   `-- README.md
     |
+    |-- 05-openpgp-security/
+    |   `-- README.md
+    |
     `-- assets/
         |-- lab01/
         |-- lab02/
@@ -174,6 +197,7 @@ datasets, hardware, and implementation configurations.
 - Identifying and analyzing authentication weaknesses.
 - Implementing and testing defensive countermeasures.
 - Understanding certificate trust and lifecycle management.
+- Distinguishing encryption, signer authentication, and public-key identity validation.
 - Communicating technical security findings through
   structured documentation and experimental evidence.
 
